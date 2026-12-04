@@ -1,0 +1,74 @@
+{
+  "expo": {
+    "name": "EV Charge",
+    "slug": "ev-charge",
+    "scheme": "evcharge",
+    "version": "2.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#0d0d0d",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "co.sena.evcharge",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "EV Charge usa tu ubicación para mostrar estaciones cercanas y calcular rutas.",
+        "NSCameraUsageDescription": "EV Charge usa la cámara para leer el QR del cargador que reservaste."
+      }
+    },
+    "android": {
+      "package": "co.sena.evcharge",
+      "adaptiveIcon": {
+        "backgroundColor": "#0d0d0d",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "usesCleartextTraffic": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single",
+      "name": "EV Charge",
+      "themeColor": "#39a900"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "EV Charge usa tus fotos para que tu empresa publique imágenes de sus estaciones."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "EV Charge usa la cámara para leer el QR del cargador que reservaste.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "EV Charge usa tu ubicación para mostrar estaciones cercanas y calcular rutas."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#0d0d0d"
+        }
+      ]
+    ]
+  }
+}
