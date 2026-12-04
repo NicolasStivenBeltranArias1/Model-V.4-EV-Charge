@@ -18,4 +18,9 @@ jobs:
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} 
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.projectKey=NicolasStivenBeltranArias1_Model-V.4-EV-Charge
+            -Dsonar.organization=nicolasstivenbeltranarias1
+            -Dsonar.sources=J-K/app
