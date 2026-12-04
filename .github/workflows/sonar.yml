@@ -24,3 +24,4 @@ jobs:
             -Dsonar.projectKey=NicolasStivenBeltranArias1_Model-V.4-EV-Charge
             -Dsonar.organization=nicolasstivenbeltranarias1
             -Dsonar.sources=J-K/app
+            -Dsonar.python.coverage.reportPaths=J-K/coverage.xml
