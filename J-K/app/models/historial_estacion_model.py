@@ -1,6 +1,5 @@
 # Backend/models/historial_estacion_model.py
-from sqlalchemy import Column, DateTime, ForeignKey, Index, String
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy import Column, DateTime, ForeignKey, Index, String, JSON
 
 from app.config.database import Base
 from app.models.utils import generar_uuid, ahora_utc
@@ -26,5 +25,5 @@ class HistorialEstacion(Base):
     usuario_nombre = Column(String, nullable=False, default="")
     accion = Column(String, nullable=False)
     motivo = Column(String, nullable=False, default="")
-    detalle = Column(JSONB, nullable=True)
+    detalle = Column(JSON, nullable=True)
     fecha = Column(DateTime, nullable=False, default=ahora_utc, index=True)
