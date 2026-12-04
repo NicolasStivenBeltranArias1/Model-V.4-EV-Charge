@@ -1,6 +1,23 @@
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+name: SonarCloud Analysis
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+jobs:
+  sonarcloud:
+    name: SonarCloud Scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
         with:
-          projectBaseDir: J-K
+          fetch-depth: 0 # Necesario para que SonarCloud analice el historial completo
+
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarcloud-github-action@master
         env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Token automático de GitHub
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}    # Token que guardaste en los Secrets
