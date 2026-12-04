@@ -24,7 +24,7 @@ jobs:
         working-directory: J-K
         run: |
           pip install -r requirements.txt
-          pip install pytest pytest-cov
+          pip install pytest pytest-cov httpx
 
       - name: Tests con cobertura
         working-directory: J-K
