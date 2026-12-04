@@ -12,12 +12,28 @@ jobs:
     name: SonarCloud Scan
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # Necesario para que SonarCloud analice el historial completo
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        working-directory: J-K
+        run: |
+          pip install -r requirements.txt
+          pip install pytest pytest-cov
+
+      - name: Tests con cobertura
+        working-directory: J-K
+        run: pytest --cov=app --cov-report=xml:coverage.xml
 
       - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
+        uses: SonarSource/sonarqube-scan-action@v5
+        with:
+          projectBaseDir: J-K
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Token automático de GitHub
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}    # Token que guardaste en los Secrets
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
